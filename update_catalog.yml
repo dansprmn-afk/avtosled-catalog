@@ -1,0 +1,40 @@
+name: Update AvtoSled Catalog
+
+on:
+  schedule:
+    - cron: '0 6 */2 * *' # Каждые 2 дня в 09:00 МСК
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install telethon requests
+
+      - name: Sync Telegram channel and rebuild catalog
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          TG_CHANNEL: avtosled21
+        run: python scripts/sync_telegram.py
+
+      - name: Commit and push updated catalog
+        run: |
+          git config user.name "AvtoSled Bot"
+          git config user.email "bot@avtosled.local"
+          git add docs/
+          git diff --staged --quiet || git commit -m "Auto-update catalog $(date +'%Y-%m-%d')"
+          git push
