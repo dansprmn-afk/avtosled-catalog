@@ -1,8 +1,8 @@
-name: Update AvtoSled Catalog
+name: Update AvtoSled Catalog (Bot)
 
 on:
   schedule:
-    - cron: '0 6 */2 * *' # Каждые 2 дня в 09:00 МСК
+    - cron: '0 6,18 * * *' # Забирает новые посты каждые 12 часов (чтобы не потерять в Bot API)
   workflow_dispatch:
 
 permissions:
@@ -21,20 +21,18 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install telethon requests
+        run: pip install requests
 
-      - name: Sync Telegram channel and rebuild catalog
+      - name: Sync new posts via Telegram Bot and rebuild catalog
         env:
-          TG_API_ID: ${{ secrets.TG_API_ID }}
-          TG_API_HASH: ${{ secrets.TG_API_HASH }}
-          TG_SESSION: ${{ secrets.TG_SESSION }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHANNEL: avtosled21
-        run: python scripts/sync_telegram.py
+        run: python scripts/sync_bot.py
 
       - name: Commit and push updated catalog
         run: |
           git config user.name "AvtoSled Bot"
           git config user.email "bot@avtosled.local"
           git add docs/
-          git diff --staged --quiet || git commit -m "Auto-update catalog $(date +'%Y-%m-%d')"
+          git diff --staged --quiet || git commit -m "Auto-update catalog $(date +'%Y-%m-%d %H:%M')"
           git push
