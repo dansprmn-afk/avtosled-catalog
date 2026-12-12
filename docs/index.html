@@ -33,16 +33,11 @@
               t.me/avtosled21
             </span>
           </div>
-          <p class="text-xs text-zinc-400 truncate">Подбор авто из Китая и Кореи · Чебоксары</p>
+          <p class="text-xs text-zinc-400 truncate">Подбор авто из Китая, Кореи и Японии · Чебоксары</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <input id="photoFolderInput" type="file" webkitdirectory multiple accept="image/*" class="hidden" />
-        <button id="loadPhotosBtn" type="button" title="Выбрать папку photos из экспорта Telegram" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 transition flex items-center gap-1.5">
-          <span>📷 Фото</span>
-          <span id="loadedPhotosCount" class="hidden px-1.5 py-0.2 rounded bg-emerald-500 text-zinc-950 text-[10px] font-bold">0</span>
-        </button>
         <button id="clientModeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 transition flex items-center gap-1.5">
           <span id="clientModeDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
           <span>Режим клиента</span>
@@ -116,7 +111,7 @@
     <!-- Budget Segments -->
     <section class="space-y-2">
       <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Бюджет под ключ (с доставкой)</h2>
+        <h2 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Бюджет под ключ до указанного города</h2>
         <button id="resetFiltersBtn" type="button" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">
           Сбросить фильтры
         </button>
@@ -683,28 +678,6 @@
       state.fuelType = e.target.value;
       state.visibleCount = 48;
       updateApp();
-    });
-
-    document.getElementById('loadPhotosBtn').addEventListener('click', () => {
-      document.getElementById('photoFolderInput').click();
-    });
-
-    document.getElementById('photoFolderInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []);
-      let count = 0;
-      files.forEach(file => {
-        if (file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp)$/i.test(file.name)) {
-          localPhotoMap[file.name] = URL.createObjectURL(file);
-          count++;
-        }
-      });
-      if (count > 0) {
-        const badge = document.getElementById('loadedPhotosCount');
-        badge.textContent = count;
-        badge.classList.remove('hidden');
-        showToast(`Подключено ${count} фото из папки`);
-        updateApp();
-      }
     });
 
     document.getElementById('sortSelect').addEventListener('change', (e) => {
