@@ -2,7 +2,7 @@ name: Update AvtoSled Catalog (Bot)
 
 on:
   schedule:
-    - cron: '0 6,18 * * *' # Забирает новые посты каждые 12 часов (чтобы не потерять в Bot API)
+  - cron: '*/10 * * * *'  # Забирает новые посты каждые 12 часов (чтобы не потерять в Bot API)
   workflow_dispatch:
 
 permissions:
