@@ -1,5 +1,36 @@
 [
   {
+    "id": 6967,
+    "url": "https://t.me/avtosled21/6967",
+    "date": "2026-12-13",
+    "post_rate": 12.3578,
+    "brand": "Honda",
+    "model": "Honda CR-V",
+    "model_short": "CR-V",
+    "year": 2023,
+    "fuel_type": "Гибрид",
+    "engine": "Гибрид 2.0",
+    "hp": 150,
+    "mileage": "47 000 км",
+    "mileage_km": 47000,
+    "drive": "",
+    "highlights": "панорама, бесключевой доступ и запуск с кнопки, датчик света, датчик дождя, Auto Hold, 2-х зонный климат-контроль, ад...",
+    "price_rub": 2540000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_6962_0.jpg",
+    "photos": [
+      "photos/photo_6962_0.jpg",
+      "photos/photo_6963_0.jpg",
+      "photos/photo_6964_0.jpg",
+      "photos/photo_6965_0.jpg",
+      "photos/photo_6966_0.jpg",
+      "photos/photo_6967_0.jpg",
+      "photos/photo_6968_0.jpg",
+      "photos/photo_6969_0.jpg"
+    ]
+  },
+  {
     "id": 6959,
     "url": "https://t.me/avtosled21/6959",
     "date": "2026-12-13",
