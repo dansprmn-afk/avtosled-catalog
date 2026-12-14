@@ -1,5 +1,36 @@
 [
   {
+    "id": 6998,
+    "url": "https://t.me/avtosled21/6998",
+    "date": "2026-12-14",
+    "post_rate": 12.3961,
+    "brand": "Jetour",
+    "model": "Jetour X70 Plus",
+    "model_short": "X70 Plus",
+    "year": 2023,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.5 турбо",
+    "hp": 156,
+    "mileage": "23 000 км",
+    "mileage_km": 23000,
+    "drive": "",
+    "highlights": "панорама, бесключевой доступ и запуск с кнопки, камера 360, электрорегулировка и складывание боковых зеркал, электрор...",
+    "price_rub": 1610000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_6993_0.jpg",
+    "photos": [
+      "photos/photo_6993_0.jpg",
+      "photos/photo_6994_0.jpg",
+      "photos/photo_6995_0.jpg",
+      "photos/photo_6996_0.jpg",
+      "photos/photo_6997_0.jpg",
+      "photos/photo_6998_0.jpg",
+      "photos/photo_6999_0.jpg",
+      "photos/photo_7000_0.jpg"
+    ]
+  },
+  {
     "id": 6988,
     "url": "https://t.me/avtosled21/6988",
     "date": "2026-12-14",
