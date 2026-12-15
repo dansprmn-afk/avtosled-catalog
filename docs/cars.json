@@ -1,5 +1,36 @@
 [
   {
+    "id": 7034,
+    "url": "https://t.me/avtosled21/7034",
+    "date": "2026-12-15",
+    "post_rate": 12.3961,
+    "brand": "Chevrolet",
+    "model": "Chevrolet Orlando",
+    "model_short": "Orlando",
+    "year": 2023,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.3 турбо",
+    "hp": 156,
+    "mileage": "52 000 км",
+    "mileage_km": 52000,
+    "drive": "",
+    "highlights": "панорама, запуск с кнопки, электрорегулировка боковых зеркал, мультируль, CarPlay, электоорегулировка сидений, автома...",
+    "price_rub": 1558000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7029_0.jpg",
+    "photos": [
+      "photos/photo_7029_0.jpg",
+      "photos/photo_7030_0.jpg",
+      "photos/photo_7031_0.jpg",
+      "photos/photo_7032_0.jpg",
+      "photos/photo_7033_0.jpg",
+      "photos/photo_7034_0.jpg",
+      "photos/photo_7035_0.jpg",
+      "photos/photo_7036_0.jpg"
+    ]
+  },
+  {
     "id": 7024,
     "url": "https://t.me/avtosled21/7024",
     "date": "2026-12-15",
