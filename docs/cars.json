@@ -1,5 +1,37 @@
 [
   {
+    "id": 7060,
+    "url": "https://t.me/avtosled21/7060",
+    "date": "2026-12-16",
+    "post_rate": 12.3735,
+    "brand": "Volkswagen",
+    "model": "Volkswagen T-ROC",
+    "model_short": "T-ROC",
+    "year": 2022,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.4 турбо",
+    "hp": 150,
+    "mileage": "42 200 км",
+    "mileage_km": 42200,
+    "drive": "",
+    "highlights": "панорама, электропривод передних сидений, бесключевой доступ и запуск с кнопки, электропривод багажника, передние и з...",
+    "price_rub": 2305000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7055_0.jpg",
+    "photos": [
+      "photos/photo_7055_0.jpg",
+      "photos/photo_7056_0.jpg",
+      "photos/photo_7057_0.jpg",
+      "photos/photo_7058_0.jpg",
+      "photos/photo_7059_0.jpg",
+      "photos/photo_7060_0.jpg",
+      "photos/photo_7060_0.jpg",
+      "photos/photo_7061_0.jpg",
+      "photos/photo_7062_0.jpg"
+    ]
+  },
+  {
     "id": 7052,
     "url": "https://t.me/avtosled21/7052",
     "date": "2026-12-16",
