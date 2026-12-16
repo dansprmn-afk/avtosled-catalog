@@ -1,5 +1,36 @@
 [
   {
+    "id": 7052,
+    "url": "https://t.me/avtosled21/7052",
+    "date": "2026-12-16",
+    "post_rate": 12.36,
+    "brand": "Volkswagen",
+    "model": "Volkswagen Sagitar",
+    "model_short": "Sagitar",
+    "year": 2023,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.2 турбо",
+    "hp": 116,
+    "mileage": "34 000 км",
+    "mileage_km": 34000,
+    "drive": "",
+    "highlights": "панорама, бесключевой доступ и запуск с кнопки, электрорегулировка и обогрев боковых зеркал, CarPlay, электрорегулиро...",
+    "price_rub": 1594000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7047_0.jpg",
+    "photos": [
+      "photos/photo_7047_0.jpg",
+      "photos/photo_7048_0.jpg",
+      "photos/photo_7049_0.jpg",
+      "photos/photo_7050_0.jpg",
+      "photos/photo_7051_0.jpg",
+      "photos/photo_7052_0.jpg",
+      "photos/photo_7053_0.jpg",
+      "photos/photo_7054_0.jpg"
+    ]
+  },
+  {
     "id": 7042,
     "url": "https://t.me/avtosled21/7042",
     "date": "2026-12-15",
