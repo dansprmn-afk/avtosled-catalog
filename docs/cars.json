@@ -1,5 +1,37 @@
 [
   {
+    "id": 7068,
+    "url": "https://t.me/avtosled21/7068",
+    "date": "2026-12-16",
+    "post_rate": 12.3735,
+    "brand": "Mercedes-Benz",
+    "model": "Mercedes C-Class",
+    "model_short": "Mercedes",
+    "year": 2021,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.5 турбо",
+    "hp": 150,
+    "mileage": "55 000 км",
+    "mileage_km": 55000,
+    "drive": "",
+    "highlights": "панорама, бесключевой доступ и запуск с кнопки, подрулевые лепестки переключения передач, мультируль, электрорегулиро...",
+    "price_rub": 2728000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7063_0.jpg",
+    "photos": [
+      "photos/photo_7063_0.jpg",
+      "photos/photo_7064_0.jpg",
+      "photos/photo_7065_0.jpg",
+      "photos/photo_7066_0.jpg",
+      "photos/photo_7067_0.jpg",
+      "photos/photo_7068_0.jpg",
+      "photos/photo_7068_0.jpg",
+      "photos/photo_7069_0.jpg",
+      "photos/photo_7070_0.jpg"
+    ]
+  },
+  {
     "id": 7060,
     "url": "https://t.me/avtosled21/7060",
     "date": "2026-12-16",
