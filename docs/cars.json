@@ -1,5 +1,31 @@
 [
   {
+    "id": 7102,
+    "url": "https://t.me/avtosled21/7102",
+    "date": "2026-12-17",
+    "post_rate": 12.4212,
+    "brand": "Changan",
+    "model": "Changan UNI-Z",
+    "model_short": "UNI-Z",
+    "year": 2026,
+    "fuel_type": "Бензин",
+    "engine": "Бензин",
+    "hp": null,
+    "mileage": "Новый (0 км)",
+    "mileage_km": 0,
+    "drive": "",
+    "highlights": "",
+    "price_rub": 2153000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7101_0.jpg",
+    "photos": [
+      "photos/photo_7101_0.jpg",
+      "photos/photo_7102_0.jpg",
+      "photos/photo_7102_0.jpg"
+    ]
+  },
+  {
     "id": 7097,
     "url": "https://t.me/avtosled21/7097",
     "date": "2026-12-17",
