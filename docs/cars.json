@@ -1,5 +1,36 @@
 [
   {
+    "id": 7097,
+    "url": "https://t.me/avtosled21/7097",
+    "date": "2026-12-17",
+    "post_rate": 12.4212,
+    "brand": "Volkswagen",
+    "model": "Volkswagen Tharu",
+    "model_short": "Tharu",
+    "year": 2022,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.4 турбо",
+    "hp": 150,
+    "mileage": "24 000 км",
+    "mileage_km": 24000,
+    "drive": "",
+    "highlights": "запуск с кнопки, электрорегулировка боковых зеркал, ручной кондиционер, помощь при торможении, CarPlay, выбор режима ...",
+    "price_rub": 1862000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7093_0.jpg",
+    "photos": [
+      "photos/photo_7093_0.jpg",
+      "photos/photo_7094_0.jpg",
+      "photos/photo_7095_0.jpg",
+      "photos/photo_7096_0.jpg",
+      "photos/photo_7097_0.jpg",
+      "photos/photo_7098_0.jpg",
+      "photos/photo_7099_0.jpg",
+      "photos/photo_7100_0.jpg"
+    ]
+  },
+  {
     "id": 7084,
     "url": "https://t.me/avtosled21/7084",
     "date": "2026-12-16",
