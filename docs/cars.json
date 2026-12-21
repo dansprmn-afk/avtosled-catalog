@@ -1,5 +1,37 @@
 [
   {
+    "id": 7170,
+    "url": "https://t.me/avtosled21/7170",
+    "date": "2026-12-21",
+    "post_rate": 12.3718,
+    "brand": "Haval",
+    "model": "Haval M6",
+    "model_short": "M6",
+    "year": 2023,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.5 турбо",
+    "hp": 150,
+    "mileage": "25 000 км",
+    "mileage_km": 25000,
+    "drive": "",
+    "highlights": "панорама, бесключевой доступ и запуск с кнопки, подрулевые лепестки для переключения передач, камера 360, электрорегу...",
+    "price_rub": 1690000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7165_0.jpg",
+    "photos": [
+      "photos/photo_7165_0.jpg",
+      "photos/photo_7166_0.jpg",
+      "photos/photo_7167_0.jpg",
+      "photos/photo_7168_0.jpg",
+      "photos/photo_7169_0.jpg",
+      "photos/photo_7170_0.jpg",
+      "photos/photo_7170_0.jpg",
+      "photos/photo_7171_0.jpg",
+      "photos/photo_7172_0.jpg"
+    ]
+  },
+  {
     "id": 7162,
     "url": "https://t.me/avtosled21/7162",
     "date": "2026-12-21",
