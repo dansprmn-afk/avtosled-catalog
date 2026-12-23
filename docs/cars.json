@@ -1,5 +1,36 @@
 [
   {
+    "id": 7191,
+    "url": "https://t.me/avtosled21/7191",
+    "date": "2026-12-23",
+    "post_rate": 12.3063,
+    "brand": "Toyota",
+    "model": "Toyota RAV-4",
+    "model_short": "RAV-4",
+    "year": 2026,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 2.0",
+    "hp": 171,
+    "mileage": "Новый (0 км)",
+    "mileage_km": 0,
+    "drive": "Полный",
+    "highlights": "панорама, бесключевой доступ, камера 360, электрорегулировки передних сидений, обогревы, электропривод багажника, акт...",
+    "price_rub": 3990000,
+    "port": "РФ (под ключ)",
+    "status": "В наличии",
+    "photo": "photos/photo_7187_0.jpg",
+    "photos": [
+      "photos/photo_7187_0.jpg",
+      "photos/photo_7188_0.jpg",
+      "photos/photo_7189_0.jpg",
+      "photos/photo_7190_0.jpg",
+      "photos/photo_7191_0.jpg",
+      "photos/photo_7192_0.jpg",
+      "photos/photo_7193_0.jpg",
+      "photos/photo_7194_0.jpg"
+    ]
+  },
+  {
     "id": 7179,
     "url": "https://t.me/avtosled21/7179",
     "date": "2026-12-21",
