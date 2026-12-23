@@ -1,5 +1,34 @@
 [
   {
+    "id": 7210,
+    "url": "https://t.me/avtosled21/7210",
+    "date": "2026-12-23",
+    "post_rate": 12.2625,
+    "brand": "Toyota",
+    "model": "Toyota Corolla",
+    "model_short": "Corolla",
+    "year": 2023,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.2",
+    "hp": 116,
+    "mileage": "13 000 км",
+    "mileage_km": 13000,
+    "drive": "",
+    "highlights": "люк, запуск с кнопки, электропривод боковых зеркал, кондиционер, активная безопасность, предупреждение о выходе из по...",
+    "price_rub": 1670000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7205_0.jpg",
+    "photos": [
+      "photos/photo_7205_0.jpg",
+      "photos/photo_7206_0.jpg",
+      "photos/photo_7207_0.jpg",
+      "photos/photo_7208_0.jpg",
+      "photos/photo_7209_0.jpg",
+      "photos/photo_7210_0.jpg"
+    ]
+  },
+  {
     "id": 7202,
     "url": "https://t.me/avtosled21/7202",
     "date": "2026-12-23",
