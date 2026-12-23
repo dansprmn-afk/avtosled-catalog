@@ -1,5 +1,36 @@
 [
   {
+    "id": 7202,
+    "url": "https://t.me/avtosled21/7202",
+    "date": "2026-12-23",
+    "post_rate": 12.3063,
+    "brand": "Kia",
+    "model": "Kia K3",
+    "model_short": "K3",
+    "year": 2024,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.5",
+    "hp": 115,
+    "mileage": "16 000 км",
+    "mileage_km": 16000,
+    "drive": "",
+    "highlights": "люк, бесключевой доступ и запуск с кнопки, электрорегулировка, складывание и обогрев боковых зеркал, электрорегулиров...",
+    "price_rub": 1699000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7197_0.jpg",
+    "photos": [
+      "photos/photo_7197_0.jpg",
+      "photos/photo_7198_0.jpg",
+      "photos/photo_7199_0.jpg",
+      "photos/photo_7200_0.jpg",
+      "photos/photo_7201_0.jpg",
+      "photos/photo_7202_0.jpg",
+      "photos/photo_7203_0.jpg",
+      "photos/photo_7204_0.jpg"
+    ]
+  },
+  {
     "id": 7191,
     "url": "https://t.me/avtosled21/7191",
     "date": "2026-12-23",
