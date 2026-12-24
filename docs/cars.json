@@ -1,5 +1,33 @@
 [
   {
+    "id": 7221,
+    "url": "https://t.me/avtosled21/7221",
+    "date": "2026-12-24",
+    "post_rate": 12.2587,
+    "brand": "Nissan",
+    "model": "Nissan Qashqai",
+    "model_short": "Qashqai",
+    "year": 2023,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 2.0",
+    "hp": 151,
+    "mileage": "42 000 км",
+    "mileage_km": 42000,
+    "drive": "",
+    "highlights": "панорама, бесключевой доступ и запуск с кнопки, мультируль, электрорегулировка зеркал, электрорегулировка сидений, 2-...",
+    "price_rub": 1888000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7221_0.jpg",
+    "photos": [
+      "photos/photo_7221_0.jpg",
+      "photos/photo_7222_0.jpg",
+      "photos/photo_7223_0.jpg",
+      "photos/photo_7224_0.jpg",
+      "photos/photo_7225_0.jpg"
+    ]
+  },
+  {
     "id": 7219,
     "url": "https://t.me/avtosled21/7219",
     "date": "2026-12-24",
