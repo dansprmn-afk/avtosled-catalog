@@ -1,5 +1,36 @@
 [
   {
+    "id": 7248,
+    "url": "https://t.me/avtosled21/7248",
+    "date": "2026-12-25",
+    "post_rate": 12.2364,
+    "brand": "Honda",
+    "model": "Honda Vezel",
+    "model_short": "Vezel",
+    "year": 2023,
+    "fuel_type": "Бензин",
+    "engine": "Бензин 1.5",
+    "hp": 124,
+    "mileage": "28 000 км",
+    "mileage_km": 28000,
+    "drive": "",
+    "highlights": "панорама, бесключевой доступ и запуск с кнопки, мультируль, электрорегулировка и складывание боковых зеркал, автомати...",
+    "price_rub": 1904000,
+    "port": "Уссурийск",
+    "status": "В наличии",
+    "photo": "photos/photo_7241_0.jpg",
+    "photos": [
+      "photos/photo_7241_0.jpg",
+      "photos/photo_7242_0.jpg",
+      "photos/photo_7243_0.jpg",
+      "photos/photo_7244_0.jpg",
+      "photos/photo_7245_0.jpg",
+      "photos/photo_7246_0.jpg",
+      "photos/photo_7247_0.jpg",
+      "photos/photo_7248_0.jpg"
+    ]
+  },
+  {
     "id": 7238,
     "url": "https://t.me/avtosled21/7238",
     "date": "2026-12-25",
