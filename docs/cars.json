@@ -48,7 +48,7 @@
     "drive": "",
     "highlights": "",
     "price_rub": 2150000,
-    "port": "РФ (под ключ)",
+    "port": "Города клиента",
     "status": "В наличии",
     "photo": "photos/photo_7261_0.jpg",
     "photos": [
@@ -58,7 +58,10 @@
       "photos/photo_7264_0.jpg",
       "photos/photo_7265_0.jpg",
       "photos/photo_7266_0.jpg"
-    ]
+    ],
+    "includes_delivery": true,
+    "condition": "new",
+    "delivery_days": "10–15 дней"
   },
   {
     "id": 7256,
@@ -77,7 +80,7 @@
     "drive": "",
     "highlights": "панорама, бесключевой доступ и запуск с кнопки, электропривод багажника, датчики света и дождя, Auto Hold, активная б...",
     "price_rub": 2450000,
-    "port": "РФ (под ключ)",
+    "port": "Города клиента",
     "status": "В наличии",
     "photo": "photos/photo_7253_0.jpg",
     "photos": [
@@ -89,7 +92,10 @@
       "photos/photo_7258_0.jpg",
       "photos/photo_7259_0.jpg",
       "photos/photo_7260_0.jpg"
-    ]
+    ],
+    "includes_delivery": true,
+    "condition": "new",
+    "delivery_days": "10–15 дней"
   },
   {
     "id": 7248,
@@ -226,12 +232,15 @@
     "drive": "",
     "highlights": "",
     "price_rub": 4250000,
-    "port": "РФ (под ключ)",
+    "port": "Города клиента",
     "status": "В наличии",
     "photo": "photos/photo_7219_0.jpg",
     "photos": [
       "photos/photo_7219_0.jpg"
-    ]
+    ],
+    "includes_delivery": true,
+    "condition": "new",
+    "delivery_days": "10–15 дней"
   },
   {
     "id": 7218,
@@ -250,7 +259,7 @@
     "drive": "",
     "highlights": "панорама, бесключевой доступ и запуск с кнопки, 3-х зонный климат-контроль, обогрев передних и задних сидений, электр...",
     "price_rub": 4250000,
-    "port": "РФ (под ключ)",
+    "port": "Города клиента",
     "status": "В наличии",
     "photo": "photos/photo_7213_0.jpg",
     "photos": [
@@ -261,7 +270,10 @@
       "photos/photo_7217_0.jpg",
       "photos/photo_7218_0.jpg",
       "photos/photo_7218_0.jpg"
-    ]
+    ],
+    "includes_delivery": true,
+    "condition": "new",
+    "delivery_days": "10–15 дней"
   },
   {
     "id": 7210,
@@ -340,7 +352,7 @@
     "drive": "Полный",
     "highlights": "панорама, бесключевой доступ, камера 360, электрорегулировки передних сидений, обогревы, электропривод багажника, акт...",
     "price_rub": 3990000,
-    "port": "РФ (под ключ)",
+    "port": "Города клиента",
     "status": "В наличии",
     "photo": "photos/photo_7187_0.jpg",
     "photos": [
@@ -352,7 +364,10 @@
       "photos/photo_7192_0.jpg",
       "photos/photo_7193_0.jpg",
       "photos/photo_7194_0.jpg"
-    ]
+    ],
+    "includes_delivery": true,
+    "condition": "new",
+    "delivery_days": "10–15 дней"
   },
   {
     "id": 7179,
