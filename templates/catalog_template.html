@@ -15,6 +15,8 @@
     .card-hover { transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(17, 24, 39, 0.12); }
     .client-mode .internal-only { display: none !important; }
+    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.9); } }
+    .live-dot { animation: livePulse 2s ease-in-out infinite; }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -56,11 +58,17 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
         <!-- CNY Rate -->
         <div class="lg:col-span-5 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label for="rateInput" class="text-xs font-semibold text-zinc-700 uppercase tracking-wider">Курс юаня (CNY / RUB)</label>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <label for="rateInput" class="text-xs font-semibold text-zinc-700 uppercase tracking-wider">Курс юаня</label>
+              <span id="liveRateBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                <span class="live-dot w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span id="liveRateStatus">Онлайн</span>
+              </span>
+            </div>
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-zinc-600 select-none">
               <input id="recalcToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-emerald-600 rounded" />
-              <span>Пересчитывать посты по курсу</span>
+              <span>Пересчитывать по курсу</span>
             </label>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -68,13 +76,17 @@
               <input id="rateInput" type="number" step="0.01" min="5" max="30" value="__CURRENT_RATE__" class="w-full pl-3 pr-8 py-2 rounded-xl border border-zinc-300 text-sm font-bold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-zinc-400 font-medium">₽</span>
             </div>
-            <button type="button" data-rate="12.36" class="rate-preset px-2.5 py-2 rounded-xl text-xs font-semibold border border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
-              ЦБ РФ 12.36
+            <button id="cbrPresetBtn" type="button" data-rate="__CURRENT_RATE__" class="rate-preset px-2.5 py-2 rounded-xl text-xs font-semibold border border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+              ЦБ РФ __CURRENT_RATE__
             </button>
-            <button type="button" data-rate="12.42" class="rate-preset px-2.5 py-2 rounded-xl text-xs font-semibold border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 transition">
-              Рынок 12.42
+            <button id="marketPresetBtn" type="button" data-rate="12.42" class="rate-preset px-2.5 py-2 rounded-xl text-xs font-semibold border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 transition">
+              Рынок
+            </button>
+            <button id="refreshRateBtn" type="button" title="Обновить курс сейчас" class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 transition">
+              ↻
             </button>
           </div>
+          <div id="rateMetaNote" class="text-[11px] text-zinc-400">Автообновление каждые 5 мин · источник: ЦБ РФ</div>
         </div>
 
         <!-- Delivery Cost -->
@@ -108,10 +120,32 @@
       </div>
     </section>
 
+    <!-- Condition Switcher: Новые / Б/у -->
+    <section class="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Тип автомобиля">
+      <button type="button" data-condition="all" class="condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-zinc-900 text-white border-zinc-900 shadow-sm">
+        <span>Все авто</span>
+        <span id="condCountAll" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-white/15 text-white">0</span>
+      </button>
+      <button type="button" data-condition="new" class="condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-white text-emerald-800 border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50/60">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span>Новые · 0 км</span>
+        </span>
+        <span id="condCountNew" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-emerald-100 text-emerald-800">0</span>
+      </button>
+      <button type="button" data-condition="used" class="condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+          <span>Б/у с пробегом</span>
+        </span>
+        <span id="condCountUsed" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-zinc-100 text-zinc-700">0</span>
+      </button>
+    </section>
+
     <!-- Budget Segments -->
     <section class="space-y-2">
       <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Бюджет под ключ (с доставкой)</h2>
+        <h2 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Бюджет под ключ до указанного города</h2>
         <button id="resetFiltersBtn" type="button" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">
           Сбросить фильтры
         </button>
@@ -225,6 +259,7 @@
       currentRate: __CURRENT_RATE__,
       recalcByRate: true,
       deliveryCost: 200000,
+      condition: 'all',
       budgetTier: 'all',
       maxBudget: 8500000,
       search: '',
@@ -248,11 +283,27 @@
       return { portPrice, totalPrice, diffPct };
     }
 
+    function isNewCar(car) {
+      if (car.condition === 'new') return true;
+      if (car.condition === 'used') return false;
+      if (car.mileage_km === 0) return true;
+      const txt = `${car.mileage || ''} ${car.model || ''}`.toLowerCase();
+      return txt.includes('новый (0') || txt.includes('без пробега');
+    }
+
+    const NEW_CARS_MIN_DATE = '2026-10-01';
+
     function getEnrichedCars() {
-      return RAW_CARS.map(car => {
-        const p = calcPrices(car);
-        return { ...car, ...p };
-      });
+      return RAW_CARS
+        .filter(car => {
+          // Новые авто показываем только от 1 октября 2026 и свежее
+          if (isNewCar(car) && (car.date || '') < NEW_CARS_MIN_DATE) return false;
+          return true;
+        })
+        .map(car => {
+          const p = calcPrices(car);
+          return { ...car, ...p, isNew: isNewCar(car) };
+        });
     }
 
     function matchesNonBudgetFilters(car) {
@@ -344,7 +395,10 @@
           </div>
           ${src ? `<img src="${src}" alt="${car.model}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />` : ''}
           ${car.fuel_type === 'Электро' ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500 text-white shadow">⚡ Электро</span>` : ''}
-          ${car.status !== 'В наличии' ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 text-zinc-950 shadow">${car.status}</span>` : ''}
+          ${car.isNew
+            ? `<span class="absolute top-2 left-2 px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wide uppercase bg-emerald-600 text-white shadow-md">НОВЫЙ · 0 КМ</span>`
+            : `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg text-[10px] font-bold tracking-wide uppercase bg-zinc-900/85 text-zinc-100 backdrop-blur-xs shadow">Б/У</span>`
+          }
         </div>
       `;
     }
@@ -370,7 +424,7 @@
           const diffSign = car.diffPct >= 0 ? '+' : '';
           const diffColor = car.diffPct > 0.5 ? 'text-amber-700 bg-amber-50' : (car.diffPct < -0.5 ? 'text-emerald-700 bg-emerald-50' : 'text-zinc-600 bg-zinc-100');
           return `
-            <article data-car-id="${car.id}" class="car-card card-hover bg-white rounded-2xl border border-zinc-200/80 overflow-hidden flex flex-col cursor-pointer">
+            <article data-car-id="${car.id}" class="car-card card-hover bg-white rounded-2xl border ${car.isNew ? 'border-emerald-400 ring-1 ring-emerald-200/70' : 'border-zinc-200/80'} overflow-hidden flex flex-col cursor-pointer">
               ${photoBlock(car, false)}
               <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div class="space-y-2">
@@ -381,7 +435,7 @@
                   <div class="flex flex-wrap gap-1.5 text-xs text-zinc-600">
                     ${car.engine ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.engine}</span>` : ''}
                     ${car.hp ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.hp} л.с.</span>` : ''}
-                    ${car.mileage ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.mileage}</span>` : ''}
+                    ${car.isNew ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/70">Новый (0 км)</span>` : (car.mileage ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.mileage}</span>` : '')}
                     ${car.drive ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.drive}</span>` : ''}
                   </div>
                   ${car.highlights ? `<p class="text-xs text-zinc-500 line-clamp-2">${car.highlights}</p>` : ''}
@@ -409,7 +463,7 @@
       } else {
         container.className = 'flex flex-col gap-2.5';
         container.innerHTML = slice.map(car => `
-          <article data-car-id="${car.id}" class="car-card bg-white rounded-2xl border border-zinc-200/80 p-3 flex items-center gap-3.5 hover:border-zinc-300 transition cursor-pointer">
+          <article data-car-id="${car.id}" class="car-card bg-white rounded-2xl border ${car.isNew ? 'border-emerald-400 ring-1 ring-emerald-200/70' : 'border-zinc-200/80'} p-3 flex items-center gap-3.5 hover:border-zinc-300 transition cursor-pointer">
             ${photoBlock(car, true)}
             <div class="flex-1 min-w-0 space-y-1">
               <div class="flex items-center gap-2">
@@ -459,7 +513,7 @@
         <div class="p-5 space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <h2 class="text-xl font-extrabold text-zinc-900">${car.model}</h2>
+              <div class="flex items-center gap-2 flex-wrap"><h2 class="text-xl font-extrabold text-zinc-900">${car.model}</h2><span class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase ${car.isNew ? 'bg-emerald-600 text-white' : 'bg-zinc-200 text-zinc-700'}">${car.isNew ? 'Новый · 0 км' : 'Б/У'}</span></div>
               <p class="text-xs text-zinc-500 mt-0.5">Пост #${car.id} от ${car.date} · Порт: ${car.port}</p>
             </div>
             ${car.year ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-800 text-xs font-bold">${car.year} год</span>` : ''}
@@ -572,9 +626,55 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
     }
 
+    function updateConditionTabs(allMatchingNoCondition) {
+      const totalAll = allMatchingNoCondition.length;
+      const totalNew = allMatchingNoCondition.filter(c => c.isNew).length;
+      const totalUsed = totalAll - totalNew;
+      const elAll = document.getElementById('condCountAll');
+      const elNew = document.getElementById('condCountNew');
+      const elUsed = document.getElementById('condCountUsed');
+      if (elAll) elAll.textContent = totalAll;
+      if (elNew) elNew.textContent = totalNew;
+      if (elUsed) elUsed.textContent = totalUsed;
+
+      document.querySelectorAll('.condition-tab').forEach(btn => {
+        const cond = btn.dataset.condition;
+        const active = state.condition === cond;
+        if (cond === 'all') {
+          btn.className = active
+            ? 'condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-zinc-900 text-white border-zinc-900 shadow-sm'
+            : 'condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50';
+          if (elAll) elAll.className = active
+            ? 'px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-white/20 text-white'
+            : 'px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-zinc-100 text-zinc-700';
+        } else if (cond === 'new') {
+          btn.className = active
+            ? 'condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-emerald-600 text-white border-emerald-600 shadow-sm'
+            : 'condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-white text-emerald-800 border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50/60';
+          if (elNew) elNew.className = active
+            ? 'px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-white/20 text-white'
+            : 'px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-emerald-100 text-emerald-800';
+        } else {
+          btn.className = active
+            ? 'condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-slate-800 text-white border-slate-800 shadow-sm'
+            : 'condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50';
+          if (elUsed) elUsed.className = active
+            ? 'px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-white/20 text-white'
+            : 'px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-zinc-100 text-zinc-700';
+        }
+      });
+    }
+
     function updateApp() {
       const enriched = getEnrichedCars();
-      const baseFiltered = enriched.filter(matchesNonBudgetFilters);
+      const nonBudgetAll = enriched.filter(matchesNonBudgetFilters);
+      updateConditionTabs(nonBudgetAll);
+
+      const baseFiltered = nonBudgetAll.filter(c => {
+        if (state.condition === 'new') return c.isNew;
+        if (state.condition === 'used') return !c.isNew;
+        return true;
+      });
       renderBudgetTabs(baseFiltered);
 
       const tier = BUDGET_TIERS.find(t => t.id === state.budgetTier) || BUDGET_TIERS[0];
@@ -718,6 +818,7 @@
     });
 
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.condition = 'all';
       state.budgetTier = 'all';
       state.maxBudget = 8500000;
       state.search = '';
@@ -752,9 +853,116 @@
       if (e.target.id === 'detailModal') closeModal();
     });
 
+    // Condition Tabs Click
+    document.querySelectorAll('.condition-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.condition = btn.dataset.condition;
+        state.visibleCount = 48;
+        updateApp();
+      });
+    });
+
+    // Live Rate Updater (CBR + Open ER API fallback, refreshes every 5 minutes)
+    let rateUserEdited = false;
+
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function applyLiveRate(cbrRaw, sourceLabel) {
+      const cbr = Math.round(cbrRaw * 100) / 100;
+      const market = Math.round((cbr + 0.06) * 100) / 100;
+      const cbrStr = cbr.toFixed(2);
+      const marketStr = market.toFixed(2);
+
+      const cbrBtn = document.getElementById('cbrPresetBtn');
+      const mktBtn = document.getElementById('marketPresetBtn');
+      if (cbrBtn) {
+        cbrBtn.dataset.rate = cbrStr;
+        cbrBtn.textContent = `ЦБ РФ ${cbrStr}`;
+      }
+      if (mktBtn) {
+        mktBtn.dataset.rate = marketStr;
+        mktBtn.textContent = `Рынок ${marketStr}`;
+      }
+
+      const statusEl = document.getElementById('liveRateStatus');
+      const noteEl = document.getElementById('rateMetaNote');
+      if (statusEl) statusEl.textContent = `Обновлено ${formatTimeNow()}`;
+      if (noteEl) noteEl.textContent = `Автообновление каждые 5 мин · источник: ${sourceLabel}`;
+
+      if (!rateUserEdited) {
+        state.currentRate = cbr;
+        const rateInput = document.getElementById('rateInput');
+        if (rateInput) rateInput.value = cbrStr;
+        document.querySelectorAll('.rate-preset').forEach(b => {
+          const active = parseFloat(b.dataset.rate) === cbr;
+          b.className = active
+            ? 'rate-preset px-2.5 py-2 rounded-xl text-xs font-semibold border border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition'
+            : 'rate-preset px-2.5 py-2 rounded-xl text-xs font-semibold border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 transition';
+        });
+        updateApp();
+      }
+    }
+
+    async function fetchLiveCbrRate(force = false) {
+      if (force) rateUserEdited = false;
+      const refreshBtn = document.getElementById('refreshRateBtn');
+      if (refreshBtn) refreshBtn.textContent = '…';
+      try {
+        const res = await fetch('https://www.cbr-xml-daily.ru/daily_json.js?_=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const cny = data && data.Valute && data.Valute.CNY;
+          if (cny && cny.Value) {
+            applyLiveRate(cny.Value / (cny.Nominal || 1), 'ЦБ РФ');
+            if (force) showToast('Курс юаня обновлён (ЦБ РФ)');
+            if (refreshBtn) refreshBtn.textContent = '↻';
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('CBR fetch failed, trying fallback:', e);
+      }
+
+      try {
+        const res2 = await fetch('https://open.er-api.com/v6/latest/CNY', { cache: 'no-store' });
+        if (res2.ok) {
+          const d2 = await res2.json();
+          const rub = d2 && d2.rates && d2.rates.RUB;
+          if (rub && rub > 5 && rub < 30) {
+            applyLiveRate(rub, 'Межбанк (резерв)');
+            if (force) showToast('Курс юаня обновлён');
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Fallback rate fetch failed:', e);
+      } finally {
+        if (refreshBtn) refreshBtn.textContent = '↻';
+      }
+    }
+
+    document.getElementById('rateInput').addEventListener('input', () => {
+      rateUserEdited = true;
+    });
+    document.querySelectorAll('.rate-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rateUserEdited = true;
+      });
+    });
+    document.getElementById('refreshRateBtn').addEventListener('click', () => {
+      fetchLiveCbrRate(true);
+    });
+
     // Init
-    renderBrandOptions(RAW_CARS);
+    renderBrandOptions(getEnrichedCars());
     updateApp();
+    fetchLiveCbrRate(false);
+    setInterval(() => fetchLiveCbrRate(false), 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') fetchLiveCbrRate(false);
+    });
   </script>
 </body>
 </html>
