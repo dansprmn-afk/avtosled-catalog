@@ -1,5 +1,34 @@
 [
   {
+    "id": 7263,
+    "url": "https://t.me/avtosled21/7263",
+    "date": "2026-12-27",
+    "post_rate": 12.2364,
+    "brand": "Changan",
+    "model": "Changan Q05",
+    "model_short": "Q05",
+    "year": 2026,
+    "fuel_type": "Электро",
+    "engine": "Электро (120 кВт)",
+    "hp": 163,
+    "mileage": "Новый (0 км)",
+    "mileage_km": 0,
+    "drive": "",
+    "highlights": "",
+    "price_rub": 2150000,
+    "port": "РФ (под ключ)",
+    "status": "В наличии",
+    "photo": "photos/photo_7261_0.jpg",
+    "photos": [
+      "photos/photo_7261_0.jpg",
+      "photos/photo_7262_0.jpg",
+      "photos/photo_7263_0.jpg",
+      "photos/photo_7264_0.jpg",
+      "photos/photo_7265_0.jpg",
+      "photos/photo_7266_0.jpg"
+    ]
+  },
+  {
     "id": 7256,
     "url": "https://t.me/avtosled21/7256",
     "date": "2026-12-27",
