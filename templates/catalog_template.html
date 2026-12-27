@@ -127,16 +127,22 @@
         <span id="condCountAll" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-white/15 text-white">0</span>
       </button>
       <button type="button" data-condition="new" class="condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-white text-emerald-800 border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50/60">
-        <span class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-          <span>Новые · 0 км</span>
+        <span class="flex flex-col items-center sm:items-start leading-tight">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span>Новые · 0 км</span>
+          </span>
+          <span class="text-[10px] font-medium opacity-80 mt-0.5">доставка 10–15 дней</span>
         </span>
         <span id="condCountNew" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-emerald-100 text-emerald-800">0</span>
       </button>
       <button type="button" data-condition="used" class="condition-tab flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-2 px-3 sm:px-5 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm transition bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50">
-        <span class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-          <span>Б/у с пробегом</span>
+        <span class="flex flex-col items-center sm:items-start leading-tight">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+            <span>Б/у с пробегом</span>
+          </span>
+          <span class="text-[10px] font-medium opacity-80 mt-0.5">доставка 30–35 дней</span>
         </span>
         <span id="condCountUsed" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold tabular-nums bg-zinc-100 text-zinc-700">0</span>
       </button>
@@ -275,12 +281,28 @@
 
     const fmtRub = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
 
+    function hasIncludedDelivery(car) {
+      if (car.includes_delivery === true) return true;
+      if (car.includes_delivery === false) return false;
+      const p = String(car.port || '').toLowerCase();
+      // "РФ (под ключ)" / "до РФ" означает до Уссурийска -> доставку прибавляем отдельно!
+      if (p.includes('уссурийск') || p.includes('владивосток') || p.includes('рф')) {
+        return false;
+      }
+      if (p.includes('чебоксар') || p.includes('москв') || p.includes('казан') || p.includes('спб') || p.includes('города клиента')) {
+        return true;
+      }
+      const txt = `${car.model || ''} ${car.highlights || ''}`.toLowerCase();
+      return /под\s+ключ\s+до\s+вашего\s+города|до\s+вашего\s+города|до\s+города\s+клиента|до\s+(?:чебоксар|москв|казан|спб)|с\s+доставкой\s+до\s+города|уже\s+с\s+доставкой|доставка\s+включена/.test(txt);
+    }
+
     function calcPrices(car) {
       const ratio = state.recalcByRate ? (state.currentRate / (car.post_rate || 12.36)) : 1;
       const portPrice = Math.round(car.price_rub * ratio);
-      const totalPrice = portPrice + state.deliveryCost;
+      const includesDelivery = hasIncludedDelivery(car);
+      const totalPrice = includesDelivery ? portPrice : (portPrice + state.deliveryCost);
       const diffPct = ((state.currentRate / (car.post_rate || 12.36)) - 1) * 100;
-      return { portPrice, totalPrice, diffPct };
+      return { portPrice, totalPrice, diffPct, includesDelivery };
     }
 
     function isNewCar(car) {
@@ -302,7 +324,9 @@
         })
         .map(car => {
           const p = calcPrices(car);
-          return { ...car, ...p, isNew: isNewCar(car) };
+          const isNew = isNewCar(car);
+          const deliveryDays = car.delivery_days || (isNew ? '10–15 дней' : '30–35 дней');
+          return { ...car, ...p, isNew, deliveryDays };
         });
     }
 
@@ -437,6 +461,7 @@
                     ${car.hp ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.hp} л.с.</span>` : ''}
                     ${car.isNew ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/70">Новый (0 км)</span>` : (car.mileage ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.mileage}</span>` : '')}
                     ${car.drive ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.drive}</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-md ${car.isNew ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'} font-medium">🚚 ${car.deliveryDays}</span>
                   </div>
                   ${car.highlights ? `<p class="text-xs text-zinc-500 line-clamp-2">${car.highlights}</p>` : ''}
                 </div>
@@ -444,7 +469,7 @@
                 <div class="pt-3 border-t border-zinc-100 space-y-2">
                   <div class="flex items-baseline justify-between gap-2">
                     <div>
-                      <div class="text-[11px] text-zinc-400 font-medium">${state.deliveryCost > 0 ? 'Под ключ с доставкой' : `До ${car.port}`}</div>
+                      <div class="text-[11px] font-medium ${car.includesDelivery ? 'text-emerald-700' : 'text-zinc-400'}">${car.includesDelivery ? 'Цена указана до города клиента' : (state.deliveryCost > 0 ? 'Под ключ с доставкой' : `До ${car.port}`)}</div>
                       <div class="text-xl font-extrabold text-zinc-900 tabular-nums">${fmtRub(car.totalPrice)}</div>
                     </div>
                     <a href="${car.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
@@ -471,14 +496,14 @@
                 ${car.year ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-zinc-100 text-zinc-700 shrink-0">${car.year}</span>` : ''}
               </div>
               <div class="text-xs text-zinc-500 truncate">
-                ${[car.engine, car.hp ? car.hp + ' л.с.' : '', car.mileage, car.drive].filter(Boolean).join(' · ')}
+                ${[car.engine, car.hp ? car.hp + ' л.с.' : '', car.mileage, car.drive, 'доставка ' + car.deliveryDays].filter(Boolean).join(' · ')}
               </div>
               <div class="internal-only text-[11px] text-zinc-400">
                 Пост от ${car.date}: ${fmtRub(car.price_rub)} (${car.port})
               </div>
             </div>
             <div class="text-right shrink-0 space-y-1">
-              <div class="text-sm sm:text-lg font-extrabold text-zinc-900 tabular-nums">${fmtRub(car.totalPrice)}</div>
+              ${car.includesDelivery ? `<div class="text-[10px] font-semibold text-emerald-700">до города клиента</div>` : ''}<div class="text-sm sm:text-lg font-extrabold text-zinc-900 tabular-nums">${fmtRub(car.totalPrice)}</div>
               <a href="${car.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold">
                 Пост TG →
               </a>
@@ -514,7 +539,7 @@
           <div class="flex items-start justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 flex-wrap"><h2 class="text-xl font-extrabold text-zinc-900">${car.model}</h2><span class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase ${car.isNew ? 'bg-emerald-600 text-white' : 'bg-zinc-200 text-zinc-700'}">${car.isNew ? 'Новый · 0 км' : 'Б/У'}</span></div>
-              <p class="text-xs text-zinc-500 mt-0.5">Пост #${car.id} от ${car.date} · Порт: ${car.port}</p>
+              <p class="text-xs text-zinc-500 mt-0.5">Пост #${car.id} от ${car.date} · ${car.includesDelivery ? 'До города клиента' : `Порт: ${car.port}`} · Срок доставки: ${car.deliveryDays}</p>
             </div>
             ${car.year ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-800 text-xs font-bold">${car.year} год</span>` : ''}
           </div>
@@ -546,12 +571,12 @@
               <span class="font-semibold">${fmtRub(car.price_rub)}</span>
             </div>
             <div class="flex justify-between text-xs text-zinc-600">
-              <span>Цена до ${car.port} ${state.recalcByRate ? `(по курсу ${state.currentRate.toFixed(2)} ₽)` : '(без пересчета)'}:</span>
+              <span>${car.includesDelivery ? 'Цена до города клиента' : `Цена до ${car.port}`} ${state.recalcByRate ? `(по курсу ${state.currentRate.toFixed(2)} ₽)` : '(без пересчета)'}:</span>
               <span class="font-semibold">${fmtRub(car.portPrice)}</span>
             </div>
             <div class="flex justify-between text-xs text-zinc-600">
-              <span>Доставка до города клиента:</span>
-              <span class="font-semibold">+ ${fmtRub(state.deliveryCost)}</span>
+              <span>Доставка до города клиента (${car.deliveryDays}):</span>
+              <span class="font-semibold ${car.includesDelivery ? 'text-emerald-700' : ''}">${car.includesDelivery ? 'Уже включена' : '+ ' + fmtRub(state.deliveryCost)}</span>
             </div>
             <div class="pt-2 border-t border-emerald-200 flex justify-between items-baseline">
               <span class="text-sm font-bold text-zinc-900">Итого под ключ:</span>
