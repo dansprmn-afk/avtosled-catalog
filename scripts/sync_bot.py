@@ -210,7 +210,10 @@ def parse_post(msg, photo_paths, current_rate):
         turbo = " турбо" if ("турбо" in tl or "tsi" in tl or "tfsi" in tl) else ""
         engine = f"Бензин {disp}{turbo}".strip() if disp else "Бензин"
 
-    if "без пробега" in tl or re.search(r"\b0[\.\s]?000\s*км", tl):
+    is_new_text = bool(
+        re.search(r"(?:без\s+пробега|\b0[\.\s]?000\s*км|\b0\s*км\b|абсолютно\s+нов|нов(?:ый|ая|ое)\s+авто(?:мобиль)?|состояние\s*[:\-—]?\s*нов)", tl)
+    )
+    if is_new_text:
         mileage, mileage_km = "Новый (0 км)", 0
     else:
         mm2 = re.search(r"(\d{1,3}[\.\s]?\d{3})\s*(?:км\s*)?пробег", text, re.I) or re.search(r"пробег\s*[:\-—]?\s*(\d{1,3}[\.\s]?\d{3})", text, re.I) or re.search(r"(\d{1,3}[\.\s]?\d{3})\s*км", text, re.I)
@@ -241,6 +244,7 @@ def parse_post(msg, photo_paths, current_rate):
         "hp": hp,
         "mileage": mileage,
         "mileage_km": mileage_km,
+        "condition": "new" if mileage_km == 0 else "used",
         "drive": drive,
         "highlights": highlights,
         "price_rub": price_rub,
