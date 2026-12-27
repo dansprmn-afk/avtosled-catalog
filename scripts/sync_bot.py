@@ -148,7 +148,45 @@ def parse_post(msg, photo_paths, current_rate):
 
     price_rub = parsed_prices[0]
     date_str = datetime.utcfromtimestamp(msg["date"]).strftime("%Y-%m-%d")
-    port = "Владивосток" if "владивосток" in tl else ("Уссурийск" if "уссурийск" in tl else "РФ (под ключ)")
+    city_delivery_patterns = [
+        r"до\s+чебоксар",
+        r"до\s+москв",
+        r"до\s+казан",
+        r"до\s+спб",
+        r"до\s+питер",
+        r"до\s+санкт-?петербург",
+        r"до\s+нижнего",
+        r"до\s+вашего\s+города",
+        r"до\s+города\s+клиента",
+        r"с\s+доставкой\s+до\s+города",
+        r"уже\s+с\s+доставкой",
+        r"доставка\s+включена",
+        r"включая\s+доставку",
+        r"цена\s+до\s+города",
+    ]
+    has_city_delivery = any(re.search(pat, tl) for pat in city_delivery_patterns)
+    if has_city_delivery:
+        includes_delivery = True
+        if re.search(r"до\s+чебоксар", tl):
+            port = "Чебоксары"
+        elif re.search(r"до\s+москв", tl):
+            port = "Москва"
+        elif re.search(r"до\s+казан", tl):
+            port = "Казань"
+        elif re.search(r"до\s+спб|до\s+питер|до\s+санкт-?петербург", tl):
+            port = "СПб"
+        else:
+            port = "Города клиента"
+    elif "владивосток" in tl:
+        port = "Владивосток"
+        includes_delivery = False
+    elif "уссурийск" in tl:
+        port = "Уссурийск"
+        includes_delivery = False
+    else:
+        # "До РФ" / без указания города клиента означает до Уссурийска (доставка по РФ считается отдельно)
+        port = "Уссурийск"
+        includes_delivery = False
 
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.split("\n") if ln.strip()]
     brand, model = "", ""
@@ -245,6 +283,8 @@ def parse_post(msg, photo_paths, current_rate):
         "mileage": mileage,
         "mileage_km": mileage_km,
         "condition": "new" if mileage_km == 0 else "used",
+        "includes_delivery": includes_delivery,
+        "delivery_days": "10–15 дней" if mileage_km == 0 else "30–35 дней",
         "drive": drive,
         "highlights": highlights,
         "price_rub": price_rub,
