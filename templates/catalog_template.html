@@ -281,6 +281,35 @@
 
     const fmtRub = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
 
+    const MANAGERS = {
+      daniil: { name: 'Даниил', username: 'AvtoSled_Daniil' },
+      vadim: { name: 'Вадим', username: 'AvtoSled_Vadim' },
+    };
+
+    const YOUTUBE_REVIEWS = [
+      { label: 'Jetta VS5', re: /\bjetta\s+vs\s*5\b/i, url: 'https://youtu.be/fpjOoo_4xMc' },
+      { label: 'Volkswagen T-ROC', re: /\bt[\s-]?roc\b/i, url: 'https://youtu.be/EL8kOENMbgg' },
+      { label: 'Volkswagen Golf MK8', re: /\bgolf\b/i, url: 'https://youtu.be/RPRUAcqZsko' },
+      { label: 'Volkswagen Tharu XR', re: /\btharu\s*xr\b/i, url: 'https://www.youtube.com/watch?v=VBZ6KyIPMnk' },
+      { label: 'Volkswagen Bora', re: /\bbora\b/i, url: 'https://www.youtube.com/watch?v=koQpqUCm2b8' },
+      { label: 'Audi A3L', re: /\ba3\s*l\b/i, url: 'https://www.youtube.com/watch?v=EZP6zCxOuHc' },
+      { label: 'Audi A3', re: /\baudi\s+a3\b/i, url: 'https://www.youtube.com/watch?v=S7kMJAPm7dM' },
+      { label: 'Hyundai Elantra', re: /\belantra\b/i, url: 'https://www.youtube.com/watch?v=HUvk-WpTlgA' },
+      { label: 'Toyota bZ3X', re: /\bbz\s*3x\b/i, url: 'https://www.youtube.com/watch?v=ZluLhOvzC5E' },
+    ];
+
+    function getYoutubeReview(car) {
+      const txt = `${car.brand || ''} ${car.model || ''} ${car.model_short || ''}`;
+      return YOUTUBE_REVIEWS.find(r => r.re.test(txt)) || null;
+    }
+
+    function getManagerTgUrl(car, username = MANAGERS.daniil.username) {
+      const yearPart = car.year ? ` (${car.year})` : '';
+      const deliveryPart = car.includesDelivery ? ' (до города клиента)' : '';
+      const text = `Здравствуйте! Интересует ${car.model}${yearPart}, ${fmtRub(car.totalPrice)}${deliveryPart} — ${car.url}`;
+      return `https://t.me/${username}?text=${encodeURIComponent(text)}`;
+    }
+
     function hasIncludedDelivery(car) {
       if (car.includes_delivery === true) return true;
       if (car.includes_delivery === false) return false;
@@ -326,7 +355,8 @@
           const p = calcPrices(car);
           const isNew = isNewCar(car);
           const deliveryDays = car.delivery_days || (isNew ? '10–15 дней' : '30–35 дней');
-          return { ...car, ...p, isNew, deliveryDays };
+          const ytReview = getYoutubeReview(car);
+          return { ...car, ...p, isNew, deliveryDays, ytReview };
         });
     }
 
@@ -462,6 +492,7 @@
                     ${car.isNew ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/70">Новый (0 км)</span>` : (car.mileage ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.mileage}</span>` : '')}
                     ${car.drive ? `<span class="px-2 py-0.5 rounded-md bg-zinc-100">${car.drive}</span>` : ''}
                     <span class="px-2 py-0.5 rounded-md ${car.isNew ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'} font-medium">🚚 ${car.deliveryDays}</span>
+                    ${car.ytReview ? `<a href="${car.ytReview.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded-md bg-red-50 hover:bg-red-100 text-red-700 border border-red-200/80 font-semibold transition">▶ Видеообзор</a>` : ''}
                   </div>
                   ${car.highlights ? `<p class="text-xs text-zinc-500 line-clamp-2">${car.highlights}</p>` : ''}
                 </div>
@@ -472,9 +503,13 @@
                       <div class="text-[11px] font-medium ${car.includesDelivery ? 'text-emerald-700' : 'text-zinc-400'}">${car.includesDelivery ? 'Цена указана до города клиента' : (state.deliveryCost > 0 ? 'Под ключ с доставкой' : `До ${car.port}`)}</div>
                       <div class="text-xl font-extrabold text-zinc-900 tabular-nums">${fmtRub(car.totalPrice)}</div>
                     </div>
-                    <a href="${car.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-                      Пост TG →
+                    <a href="${getManagerTgUrl(car)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                      Запросить расчёт
                     </a>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-zinc-500">
+                    <a href="${car.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-zinc-500 hover:text-emerald-700 font-medium transition">Пост в Telegram ↗</a>
+                    ${car.ytReview ? `<a href="${car.ytReview.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-red-600 hover:text-red-700 font-semibold transition">YouTube ↗</a>` : ''}
                   </div>
                   <div class="internal-only flex items-center justify-between text-[11px] text-zinc-500">
                     <span>В посте (${car.date}): ${fmtRub(car.price_rub)}</span>
@@ -504,9 +539,12 @@
             </div>
             <div class="text-right shrink-0 space-y-1">
               ${car.includesDelivery ? `<div class="text-[10px] font-semibold text-emerald-700">до города клиента</div>` : ''}<div class="text-sm sm:text-lg font-extrabold text-zinc-900 tabular-nums">${fmtRub(car.totalPrice)}</div>
-              <a href="${car.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold">
-                Пост TG →
-              </a>
+              <div class="flex items-center justify-end gap-1.5">
+                ${car.ytReview ? `<a href="${car.ytReview.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200/80 text-[11px] font-semibold transition">▶ Видео</a>` : ''}
+                <a href="${getManagerTgUrl(car)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition">
+                  Расчёт →
+                </a>
+              </div>
             </div>
           </article>
         `).join('');
@@ -584,11 +622,26 @@
             </div>
           </div>
 
+          ${car.ytReview ? `
+          <a href="${car.ytReview.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-sm font-bold transition">
+            <span>▶</span> Смотреть видеообзор ${car.ytReview.label} на YouTube
+          </a>
+          ` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <a href="${getManagerTgUrl(car, MANAGERS.daniil.username)}" target="_blank" rel="noopener noreferrer" class="text-center py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">
+              Запросить расчёт (Даниил)
+            </a>
+            <a href="${getManagerTgUrl(car, MANAGERS.vadim.username)}" target="_blank" rel="noopener noreferrer" class="text-center py-3 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-bold transition">
+              Написать Вадиму
+            </a>
+          </div>
+
           <div class="flex gap-2">
-            <a href="${car.url}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">
+            <a href="${car.url}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-xl border border-zinc-300 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 transition">
               Открыть пост в Telegram
             </a>
-            <button id="copyOfferBtn" type="button" class="px-4 py-3 rounded-xl border border-zinc-300 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 transition">
+            <button id="copyOfferBtn" type="button" class="px-4 py-2.5 rounded-xl border border-zinc-300 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 transition">
               Копировать
             </button>
           </div>
