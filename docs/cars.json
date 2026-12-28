@@ -1,5 +1,36 @@
 [
   {
+    "id": 7281,
+    "url": "https://t.me/avtosled21/7281",
+    "date": "2026-12-28",
+    "post_rate": 12.2364,
+    "brand": "Changan",
+    "model": "Changan Q07",
+    "model_short": "Q07",
+    "year": 2026,
+    "fuel_type": "Гибрид",
+    "engine": "Гибрид 1.5",
+    "hp": 150,
+    "mileage": "Новый (0 км)",
+    "mileage_km": 0,
+    "condition": "new",
+    "includes_delivery": true,
+    "delivery_days": "10–15 дней",
+    "drive": "Полный",
+    "highlights": "",
+    "price_rub": 3550000,
+    "port": "Города клиента",
+    "status": "В наличии",
+    "photo": "photos/photo_7278_0.jpg",
+    "photos": [
+      "photos/photo_7278_0.jpg",
+      "photos/photo_7279_0.jpg",
+      "photos/photo_7280_0.jpg",
+      "photos/photo_7281_0.jpg",
+      "photos/photo_7281_0.jpg"
+    ]
+  },
+  {
     "id": 7272,
     "url": "https://t.me/avtosled21/7272",
     "date": "2026-12-27",
